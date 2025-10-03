@@ -1,0 +1,5 @@
+/api/racks:
+  text: Added Rack - {0}
+  params: name
+  error: Unable to add Rack - {0}
+  class: com.rsj.cloud.dto.RackRequest

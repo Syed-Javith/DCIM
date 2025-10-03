@@ -1,0 +1,34 @@
+services:
+  mysql:
+    image: mysql:latest
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: cloud
+      MYSQL_PASSWORD: root
+    ports:
+      - 3307:3306
+    networks:
+      - s-network
+    healthcheck:
+      test: [ "CMD", "mysqladmin", "ping", "-h", "localhost", "-proot" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    volumes:
+      - db-data:/var/lib/mysql
+  app:
+    build: .
+    ports:
+      - "8900:8900"
+    networks:
+      - s-network
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+networks:
+  s-network:
+    driver: bridge
+
+volumes:
+  db-data:
